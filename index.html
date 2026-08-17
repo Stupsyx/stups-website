@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUPS PACKS — Minecraft Texture Packs</title>
+<meta name="description" content="STUPS PACKS — clean, beautiful Minecraft texture packs.">
+<style>
+:root{
+  --bg:#07111f;
+  --bg2:#0b1728;
+  --card:rgba(14,29,48,.82);
+  --line:#1d3a5b;
+  --blue:#69b6ff;
+  --blue2:#9bd2ff;
+  --ink:#eaf5ff;
+  --muted:#91abc5;
+  --shadow:0 18px 55px rgba(62,140,255,.13);
+  --radius:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%,rgba(80,165,255,.18),transparent 30%),
+    radial-gradient(circle at 90% 15%,rgba(99,190,255,.12),transparent 28%),
+    linear-gradient(180deg,var(--bg),#091727 55%,#07111f);
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1120px,calc(100% - 36px));margin:auto}
+header{
+  position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(18px);
+  background:rgba(7,17,31,.78);
+  border-bottom:1px solid rgba(55,100,145,.42);
+}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.5px;font-size:20px}
+.logo{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#7ec2ff,#3d8dff);color:#fff;
+  box-shadow:0 8px 22px rgba(62,140,255,.28);
+}
+.logo svg{width:20px}
+.navlinks{display:flex;gap:28px;color:#9bb5cf;font-size:14px;font-weight:650}
+.navlinks a{transition:.25s}
+.navlinks a:hover{color:var(--blue);transform:translateY(-1px)}
+.search{
+  display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:9px 12px;width:190px;box-shadow:0 7px 24px rgba(74,137,194,.08)
+}
+.search input{border:0;outline:0;width:100%;color:var(--ink);background:transparent}
+.hero{padding:86px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center}
+.eyebrow{
+  display:inline-flex;padding:8px 13px;border-radius:999px;background:#102b47;color:#73bcff;
+  font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:18px
+}
+h1{font-size:clamp(48px,6vw,76px);line-height:.98;letter-spacing:-4px;margin-bottom:24px}
+.gradient{background:linear-gradient(90deg,#245b9d,#4d9dff,#86c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:18px;line-height:1.7;color:var(--muted);max-width:530px;margin-bottom:30px}
+.actions{display:flex;gap:13px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;
+  border-radius:15px;padding:14px 20px;font-weight:800;cursor:pointer;transition:transform .22s,box-shadow .22s,background .22s
+}
+.btn:hover{transform:scale(1.055);box-shadow:0 0 12px rgba(92,183,255,.55),0 12px 34px rgba(62,140,255,.28)}
+.btn.primary{background:linear-gradient(135deg,#67b4ff,#3c8cff);color:white}
+.btn.secondary{background:rgba(14,29,48,.9);border-color:var(--line);color:#86c7ff}
+.preview{
+  position:relative;padding:14px;border:1px solid rgba(190,220,245,.9);border-radius:28px;
+  background:rgba(12,27,44,.78);box-shadow:var(--shadow);animation:float 6s ease-in-out infinite
+}
+.preview-inner{background:#0d1b2c;border-radius:19px;overflow:hidden;border:1px solid #1c3854}
+.preview-top{display:flex;justify-content:space-between;padding:18px 20px;font-weight:800}
+.badge{background:#102c49;color:#73baff;padding:7px 11px;border-radius:10px;font-size:12px}
+.scene{
+  height:275px;margin:0 18px;border-radius:16px;overflow:hidden;position:relative;
+  background:
+    linear-gradient(180deg,#8ed1ff 0 48%,#78b66b 48% 66%,#4b9b58 66% 78%,#4185d0 78%);
+}
+.scene:before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(135deg,transparent 0 34%,rgba(39,114,63,.55) 34% 45%,transparent 45%),
+    linear-gradient(25deg,transparent 0 54%,rgba(29,104,67,.5) 54% 64%,transparent 64%);
+  opacity:.9
+}
+.cube{position:absolute;width:42px;height:42px;background:#57a55c;box-shadow:10px 10px 0 #397e48;transform:skewY(25deg) rotate(8deg);opacity:.95}
+.c1{left:15%;top:43%}.c2{left:31%;top:58%;width:58px;height:58px}.c3{right:20%;top:34%;width:52px;height:52px}
+.preview-bottom{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;gap:12px}
+.tags{display:flex;gap:7px;flex-wrap:wrap}.tag{padding:7px 10px;border-radius:10px;background:#102a44;color:#79bdff;font-size:12px}
+.stats{
+  margin:15px 0 82px;padding:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+  background:rgba(12,27,44,.76);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)
+}
+.stat{text-align:center;padding:8px}.stat strong{display:block;font-size:25px;color:#317ce0}.stat span{font-size:12px;color:var(--muted)}
+.section{padding:35px 0 90px}
+.section-head{text-align:center;max-width:650px;margin:0 auto 38px}
+.section-head h2{font-size:40px;letter-spacing:-2px;margin:10px 0 12px}
+.section-head p{color:var(--muted);line-height:1.7}
+.why-grid,.packs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.info,.pack{
+  background:rgba(12,27,44,.76);border:1px solid var(--line);border-radius:22px;padding:24px;
+  box-shadow:0 10px 35px rgba(78,139,193,.08);transition:transform .28s,box-shadow .28s,border-color .28s
+}
+.info:hover,.pack:hover{transform:translateY(-7px);box-shadow:0 20px 45px rgba(62,140,255,.16);border-color:#b9dcfb}
+.icon{width:45px;height:45px;display:grid;place-items:center;border-radius:14px;background:#102e4c;color:#70baff;margin-bottom:20px;font-size:20px}
+.info h3,.pack h3{font-size:16px;margin-bottom:9px}.info p,.pack p{font-size:13px;line-height:1.7;color:var(--muted)}
+.pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pack{padding:14px;overflow:hidden}
+.pack-thumb{height:190px;border-radius:16px;margin-bottom:17px;position:relative;overflow:hidden;background:linear-gradient(135deg,#8fcaff,#dff4ff)}
+.pack-thumb:after{content:"";position:absolute;inset:20px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 7px,transparent 7px 14px),repeating-linear-gradient(90deg,rgba(55,132,213,.14) 0 7px,transparent 7px 14px);mix-blend-mode:multiply}
+.pack-thumb.two{background:linear-gradient(135deg,#b9e4ff,#6aa9f0)}
+.pack-thumb.three{background:linear-gradient(135deg,#d7f2ff,#9ac8ef)}
+.pack-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px 4px}
+.download{
+  border:0;background:#e5f3ff;color:#327edb;padding:10px 13px;border-radius:12px;font-weight:800;cursor:pointer;transition:.22s
+}
+.download:hover{transform:scale(1.06);box-shadow:0 0 12px rgba(92,183,255,.5),0 8px 22px rgba(62,140,255,.22)}
+.cta{
+  margin:10px 0 80px;padding:48px;border-radius:30px;text-align:center;
+  background:linear-gradient(135deg,#102a44,#0c1d31);border:1px solid #204565;box-shadow:var(--shadow)
+}
+.cta h2{font-size:38px;letter-spacing:-1.5px;margin-bottom:10px}.cta p{color:var(--muted);margin-bottom:24px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:#7896b2;font-size:13px;text-align:center}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}.reveal.show{opacity:1;transform:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:35px}.why-grid{grid-template-columns:1fr 1fr}.packs-grid{grid-template-columns:1fr 1fr}
+  .search{display:none}
+}
+@media(max-width:620px){
+  .navlinks{display:none}.hero{padding-top:55px}h1{letter-spacing:-2.5px}.stats{grid-template-columns:1fr 1fr}
+  .why-grid,.packs-grid{grid-template-columns:1fr}.scene{height:220px}.cta{padding:34px 20px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home"><span class="logo">◆</span> STUPS PACKS</a>
+    <nav class="navlinks"><a href="#home">Home</a><a href="#packs">Packs</a><a href="#why">Why Us</a><a href="#faq">FAQ</a></nav>
+    <label class="search"><span>⌕</span><input id="search" placeholder="Search packs..."></label>
+  </div>
+</header>
+
+<main id="home">
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Premium Texture Packs</span>
+      <h1>Enhance Your <span class="gradient">Minecraft Experience</span></h1>
+      <p>Beautiful, high-quality texture packs made to give your worlds a cleaner, smoother and more memorable look.</p>
+      <div class="actions">
+        <a class="btn primary" href="#packs">⇩ &nbsp; Browse Packs</a>
+        <a class="btn secondary" href="#why">Learn More &nbsp; →</a>
+      </div>
+    </div>
+    <div class="preview reveal">
+      <div class="preview-inner">
+        <div class="preview-top"><span>XYZOOM TEXTURE PACKS</span><span class="badge">16x</span></div>
+        <div class="scene"><i class="cube c1"></i><i class="cube c2"></i><i class="cube c3"></i></div>
+        <div class="preview-bottom"><div class="tags"><span class="tag">Faithful</span><span class="tag">Clean</span><span class="tag">Smooth</span></div><button class="download" onclick="downloadPack('stups-faithful.zip')">⇩ Download</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="stats reveal">
+    <div class="stat"><strong>1,250+</strong><span>Downloads</span></div>
+    <div class="stat"><strong>35+</strong><span>Texture Packs</span></div>
+    <div class="stat"><strong>4.9/5</strong><span>User Rating</span></div>
+    <div class="stat"><strong>100%</strong><span>Free to Use</span></div>
+  </div>
+</div>
+
+<section id="why" class="section">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">Why Choose Us</span><h2>Why Our Texture Packs?</h2><p>We focus on quality, performance, and making every download simple.</p></div>
+    <div class="why-grid">
+      <article class="info reveal"><div class="icon">✦</div><h3>Beautiful & Unique</h3><p>Carefully designed textures that give your Minecraft world a polished visual style.</p></article>
+      <article class="info reveal"><div class="icon">ϟ</div><h3>Optimized Performance</h3><p>Lightweight textures built to look great without unnecessarily slowing your game down.</p></article>
+      <article class="info reveal"><div class="icon">✓</div><h3>Safe & Reliable</h3><p>Simple files, clear version information, and no confusing download redirects.</p></article>
+      <article class="info reveal"><div class="icon">⇩</div><h3>Easy Downloads</h3><p>Find a pack you like, press download, and get straight to playing.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="packs" class="section">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">The Collection</span><h2>Browse STUPS Packs</h2><p>Pick a style and give your game a fresh new look.</p></div>
+    <div class="packs-grid" id="packGrid">
+      <article class="pack reveal" data-name="xyzoom"><div class="pack-thumb"></div><div class="pack-meta"><div><h3>XYZOOM Texture Packs</h3><p>Clean 16x textures</p></div><button class="download" onclick="downloadPack('stups-faithful.zip')">Download</button></div></article>
+      <article class="pack reveal" data-name="gonas"><div class="pack-thumb two"></div><div class="pack-meta"><div><h3>GONAS Texture Packs</h3><p>Soft blue aesthetic</p></div><button class="download" onclick="downloadPack('stups-sky.zip')">Download</button></div></article>
+      <article class="pack reveal" data-name="stups-v2"><div class="pack-thumb three"></div><div class="pack-meta"><div><h3>STUPS V2</h3><p>Minimal 16x textures</p></div><button class="download" onclick="downloadPack('stups-smooth.zip')">Download</button></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="container">
+  <div class="cta reveal"><h2>Ready to refresh your world?</h2><p>Choose a STUPS pack and start building with a cleaner look.</p><a class="btn primary" href="#packs">Browse Texture Packs →</a></div>
+</section>
+</main>
+
+<footer>© 2026 STUPS PACKS · Made for Minecraft texture pack fans.</footer>
+
+<script>
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+function downloadPack(file){
+  window.location.href = "https://www.mediafire.com/folder/8q1gcwwljum7r/Tetxure_packs";
+}
+
+document.getElementById('search').addEventListener('input', e=>{
+  const q=e.target.value.toLowerCase().trim();
+  document.querySelectorAll('#packGrid .pack').forEach(card=>{
+    card.style.display=card.dataset.name.includes(q)||!q?'':'none';
+  });
+});
+</script>
+</body>
+</html>
